@@ -1,9 +1,10 @@
-require("@nomicfoundation/hardhat-ethers");
+import "@nomicfoundation/hardhat-ethers";
 
-module.exports = {
+export default {
   solidity: "0.8.24",
   networks: {
     xlayer: {
+      type: "http",
       url: "https://rpc.xlayer.tech",
       chainId: 196,
     },

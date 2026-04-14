@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}AgentEscrow Dashboard{% endblock %}
+
+{% block content %}
+<!-- Stats Cards -->
+<section>
+  <h2>Overview</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="label">Total Escrows</div>
+      <div class="value">{{ stats.total }}</div>
+    </div>
+    <div class="card">
+      <div class="label">Active</div>
+      <div class="value">{{ stats.active }}</div>
+    </div>
+    <div class="card">
+      <div class="label">Completed</div>
+      <div class="value">{{ stats.completed }}</div>
+    </div>
+    <div class="card">
+      <div class="label">Disputed</div>
+      <div class="value">{{ stats.disputed }}</div>
+    </div>
+    <div class="card">
+      <div class="label">Total Volume (USDT)</div>
+      <div class="value">{{ stats.volume }}</div>
+    </div>
+  </div>
+</section>
+
+<!-- Escrows Table -->
+<section>
+  <h2>Escrows</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Buyer</th>
+          <th>Seller</th>
+          <th>Amount (USDT)</th>
+          <th>State</th>
+          <th>Deadline</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if escrows %}
+          {% for e in escrows %}
+          <tr>
+            <td class="addr">{{ e.escrow_id }}</td>
+            <td class="addr">{{ e.buyer }}</td>
+            <td class="addr">{{ e.seller }}</td>
+            <td>{{ "%.2f"|format(e.amount | int / 1000000) }}</td>
+            <td><span class="state-{{ e.state }}">{{ e.state }}</span></td>
+            <td>{{ e.deadline }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr class="empty-row"><td colspan="6">No escrows yet</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Reputation Table -->
+<section>
+  <h2>Reputation</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Address</th>
+          <th>Score</th>
+          <th>Completed</th>
+          <th>Failed</th>
+          <th>Disputed</th>
+          <th>Avg Delivery (s)</th>
+          <th>Volume (USD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if reputations %}
+          {% for r in reputations %}
+          <tr>
+            <td class="addr">{{ r.address }}</td>
+            <td>
+              {% if r.score >= 75 %}
+                <span class="score-high">{{ r.score }}</span>
+              {% elif r.score >= 50 %}
+                <span class="score-med">{{ r.score }}</span>
+              {% else %}
+                <span class="score-low">{{ r.score }}</span>
+              {% endif %}
+            </td>
+            <td>{{ r.escrows_completed }}</td>
+            <td>{{ r.escrows_failed }}</td>
+            <td>{{ r.escrows_disputed }}</td>
+            <td>{{ "%.1f"|format(r.avg_delivery_time) }}</td>
+            <td>{{ "%.2f"|format(r.total_volume_usd) }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr class="empty-row"><td colspan="7">No reputation data yet</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

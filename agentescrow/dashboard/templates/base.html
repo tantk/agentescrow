@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AgentEscrow{% endblock %}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0a0a0a;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    nav {
+      background: #111;
+      border-bottom: 1px solid #222;
+      padding: 0 2rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffa726;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+
+    /* Stats cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: #161616;
+      border: 1px solid #222;
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+    }
+
+    .card .label {
+      font-size: 0.75rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .card .value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffa726;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 2.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 0.6rem 0.8rem;
+      background: #161616;
+      color: #888;
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid #222;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    tbody tr:hover {
+      background: #141414;
+    }
+
+    tbody td {
+      padding: 0.65rem 0.8rem;
+      color: #ccc;
+    }
+
+    .empty-row td {
+      text-align: center;
+      color: #555;
+      padding: 2rem;
+    }
+
+    /* State badges */
+    .state-Created  { background: #1a3a5c; color: #64b5f6; padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; }
+    .state-Delivered { background: #4a2e00; color: #ffa726; padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; }
+    .state-Released  { background: #1a3d1a; color: #66bb6a; padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; }
+    .state-Refunded  { background: #2d1a4a; color: #ab47bc; padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; }
+    .state-Disputed  { background: #4a1a1a; color: #ef5350; padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; }
+
+    /* Score colors */
+    .score-high { color: #66bb6a; font-weight: 700; }
+    .score-med  { color: #ffa726; font-weight: 700; }
+    .score-low  { color: #ef5350; font-weight: 700; }
+
+    /* Address truncation */
+    .addr {
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: #aaa;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="logo" href="/">AgentEscrow</a>
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
